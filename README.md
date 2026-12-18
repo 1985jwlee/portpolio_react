@@ -2,56 +2,11 @@
 
 ## 🔗 이 프로젝트의 위치
 
-> **이 프로젝트는 [Event-driven Real-time Game Platform](https://github.com/1985jwlee/portpolio_main)의 Admin Dashboard 선행 검증 프로토타입입니다.**
+게임 클라이언트에서 백엔드로 옮기려고 2024년 6월부터 2025년 10월까지 백엔드와 프론트엔드를 독학하던 시기의 결과물입니다.
 
-### 메인 포트폴리오와의 관계
-```
-[ Main: 게임 서버 설계 ]
-    ↓
-    실시간 오브젝트 상태 관리
-    Event-driven Architecture
-    Server-authoritative 구조
-    ↓
-[ React: Admin Dashboard 구현 검증 ]
-    ↓
-    UI 기반 오브젝트 관리
-    상태 저장/복원 메커니즘
-    운영 도구 프로토타입
-```
+Unity 에디터의 인스펙터처럼 오브젝트에 컴포넌트를 붙이고, 값을 바꾸고, 그 상태를 저장했다가 그대로 되살리는 화면을 React 로 만들었습니다. 게임 클라이언트에서 늘 다루던 "상태가 어긋나는 문제"를 화면 상태 관리에서 다시 풀어 본 실험입니다.
 
-### 이 프로토타입을 먼저 만든 이유
-
-메인 포트폴리오에서 **Admin Dashboard를 설계**할 때, 한 가지 가정이 생겼다.
-
-> "서버 오브젝트의 상태를 추가·삭제·저장·복원하는 운영 도구를,  
-> 실제로 동작하는 UI로 구현할 수 있는가?"
-
-서버 설계를 먼저 문서화하고 구현을 뒤로 미루는 방식은,  
-**"설계만 알고 구현은 못하는 것 아닌가"** 라는 의심을 남긴다.
-
-그래서 메인 포트폴리오의 핵심 개념을 UI 레벨로 축소해 **실제 동작하는 형태로 먼저 증명**했다.
-
-### 이 경험이 메인 포트폴리오로 이어진 것들
-
-- 서버의 In-memory 상태 관리를 UI로 옮기면 **Zustand Single Source of Truth 구조**와 동일한 문제임을 확인했다
-- Redis Hot Snapshot / MongoDB Cold Snapshot의 저장·복원 메커니즘이  
-  **메모리 스냅샷 / JSON Export-Import**로 그대로 대응됨을 구현으로 증명했다
-- "UI는 상태의 결과물"이라는 판단이 **서버 상태 설계 사고방식과 완전히 일치**함을 확인했다
-
-### 검증하는 능력
-
-| Main Portfolio | React Portfolio |
-|----------------|-----------------|
-| Game Server State (In-memory) | UI State (Zustand Store) |
-| Event Sourcing | State Change → Re-render (단방향 흐름) |
-| Redis Hot Snapshot | 메모리 스냅샷 (이름 붙여 저장·전환) |
-| MongoDB Cold Snapshot | JSON Export / Import |
-| 운영 대시보드 **설계** | 운영 도구 **구현 · 동작 검증** |
-
-### 핵심 메시지
-
-> "프론트엔드 전문가가 되려는 것이 아니라,  
-> 설계한 시스템의 운영 도구를 직접 구현할 수 있는 능력 검증"
+전체 포트폴리오는 [overview](https://github.com/1985jwlee/overview) 에서 볼 수 있습니다.
 
 ---
 
@@ -281,8 +236,6 @@ updateField: (componentId, fieldName, newValue) =>
 - JSON 직렬화가 가능한 형태로 저장
 - UI 상태가 아닌 **순수 데이터 상태만 저장**
 
-> 이 구조는 메인 포트폴리오의 **MongoDB Cold Snapshot**에 대응한다.
-
 <details>
 <summary><b>구현 코드 보기</b></summary>
 ```typescript
@@ -338,9 +291,6 @@ const handleLoad = (e: React.ChangeEvent<HTMLInputElement>) => {
 - 여러 상태를 이름을 붙여 저장
 - 저장된 스냅샷 목록에서 선택하여 즉시 복원
 
-> 메인 포트폴리오의 **Redis Hot Snapshot** 개념을 UI 레벨로 구현한 예제다.  
-> 복구 우선순위(Hot → Cold) 로직도 동일한 사고방식으로 설계되었다.
-
 <details>
 <summary><b>구현 코드 보기</b></summary>
     
@@ -372,16 +322,6 @@ const loadSnapshot = (data: any) => {
 
 이 프로젝트는 React를 화면 기술로 다루기보다는,  
 **상태 기반 시스템을 표현하는 도구로 사용한 사례**이다.
-
-### 메인 포트폴리오 개념과의 대응
-
-| 메인 포트폴리오 | React 포트폴리오 |
-|----------------|-----------------|
-| Game Server State | UI State (Zustand) |
-| Redis Hot Snapshot | 스냅샷 관리 (메모리) |
-| MongoDB Cold Snapshot | JSON Export/Import |
-| Event Sourcing | State Change Log |
-| Admin Dashboard 설계 | 실제 UI 구현 |
 
 ---
 
@@ -423,25 +363,11 @@ npm run dev
 
 ---
 
-## 🔄 다음 단계
-
-### 실제 적용 예정
-
-이 프로토타입을 기반으로 [메인 포트폴리오](https://github.com/1985jwlee/portpolio_main)의 Admin Dashboard를 구현할 예정입니다:
-
-- [ ] 실시간 게임 서버 모니터링 UI
-- [ ] Zone별 플레이어 상태 조회
-- [ ] Event Stream 시각화
-- [ ] 장애 대응 인터페이스
-- [ ] Snapshot 관리 도구
-
----
-
 ## 📧 Contact
 
-**Main Portfolio**: [Event-driven Game Platform](https://github.com/1985jwlee/portpolio_main)  
-**Overview**: [Portfolio Overview](https://github.com/1985jwlee)
+**Portfolio Overview**: [overview](https://github.com/1985jwlee/overview)  
+**GitHub**: [@1985jwlee](https://github.com/1985jwlee)
 
 ---
 
-**Last Updated**: 2025-01-15
+**Last Updated**: 2026-12-18
